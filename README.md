@@ -1,46 +1,74 @@
-# Getting Started with Create React App
+# 개인 포트폴리오 웹사이트 제작
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+프론트엔드 개발자 이력과 프로젝트를 한 페이지에서 소개하는 반응형 포트폴리오입니다. 콘텐츠는 데이터 파일로 분리해 유지보수하기 쉽게 구성했습니다.
 
-## Available Scripts
+## 개요
 
-In the project directory, you can run:
+- **단일 페이지(SPA)** 구조로 프로필, 프로젝트, 기술 스택, 수상·이력, 연락처까지 스크롤로 탐색합니다.
+- **데스크톱**에서는 좌측 고정 사이드바로 섹션 이동, **모바일**에서는 상단 가로 스크롤 카테고리 네비게이션을 제공합니다.
+- **블루·그레이 톤**의 통일된 컬러 토큰과 여백·타이포를 맞춰 가독성과 일관된 UI를 지향했습니다.
 
-### `npm start`
+## 주요 기능
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+| 영역 | 설명 |
+|------|------|
+| **프로필** | 이름·역할·연락처·깃허브·블로그, 한 줄 태그라인, 자기소개 문단 |
+| **프로젝트 쇼케이스** | 프로필 하단 가로 스크롤 썸네일. 썸네일 탭 시 해당 프로젝트 카드로 부드럽게 스크롤 |
+| **돌아가기** | 쇼케이스에서 프로젝트로 이동한 뒤에만 표시. 클릭 시 프로필·썸네일 영역(`#profile`)으로 복귀 |
+| **프로젝트 카드** | Problem / Solution, 기술 선택 이유, 개발 환경, 주요 업무, 트러블슈팅, 개발 기록, 배운 점, 링크 |
+| **스크롤 UX** | 섹션 진입 시 요소 등장 애니메이션(`ScrollReveal`), 프로젝트 영역은 `IntersectionObserver`로 현재 보이는 카드와 네비 하이라이트 연동 |
+| **쇼케이스 캐러셀** | 좌클릭 드래그로만 가로 스크롤(휠·트랙패드 가로 스크롤은 차단해 의도치 않은 이동 방지). 스냅·포커스 카드 강조 |
+| **접근성** | 랜드마크·`aria-label`, 키보드 포커스 링 등 기본 고려 |
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 콘텐츠·데이터 구조
 
-### `npm test`
+- **`src/data/portfolio.ts`** 한 곳에서 프로필 문구, 프로젝트 목록, 쇼케이스 이미지 매핑, 스킬 그룹, 수상 목록을 관리합니다.
+- 프로젝트별 **Solution** 문장은 문자열 또는 일부 구간 **강조(볼드)** 객체 형태로 지원합니다.
+- 정적 이미지는 **`public/images/`** 등에 두고 경로만 데이터에 기입합니다.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 기술 스택
 
-### `npm run build`
+| 구분 | 사용 |
+|------|------|
+| **런타임** | React 19, TypeScript |
+| **빌드** | Create React App (`react-scripts` 5) |
+| **스타일** | Tailwind CSS 3, PostCSS, Autoprefixer |
+| **애니메이션** | Framer Motion (쇼케이스 카드 포커스 등) |
+| **테스트(기본)** | React Testing Library, Jest( CRA 내장) |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 폴더 구조 (요약)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+src/
+  App.tsx                 # 레이아웃, 스크롤·네비 상태, 옵저버
+  components/             # 섹션·카드·캐러셀·사이드바 등 UI
+  data/portfolio.ts       # 포트폴리오 전체 데이터
+  index.css               # 전역 스타일
+public/
+  images/                 # 프로필·쇼케이스 등 에셋
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 시작하기
 
-### `npm run eject`
+```bash
+npm install
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+브라우저에서 `http://localhost:3000` 으로 개발 서버가 열립니다.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 빌드
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+npm run build
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+`build/` 폴더에 정적 파일이 생성되며, 정적 호스팅 서비스에 그대로 배포할 수 있습니다.
 
-## Learn More
+## 스크립트
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+| 명령 | 설명 |
+|------|------|
+| `npm start` | 개발 서버 |
+| `npm run build` | 프로덕션 빌드 |
+| `npm test` | 테스트 실행 |
